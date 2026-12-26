@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import CursorGlow from "@/components/CursorGlow";
 import CursorDot from "@/components/CursorDot";
+import Preloader from "@/components/Preloader";
+import SectionRail from "@/components/SectionRail";
 import "./globals.css";
 
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
@@ -95,9 +97,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
+        <Preloader />
         <ScrollProgress />
         <CursorGlow />
         <CursorDot />
+        <SectionRail />
         <Nav />
         {children}
         <Footer />
