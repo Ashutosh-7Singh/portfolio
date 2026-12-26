@@ -79,16 +79,25 @@ function CoverArt({ project }: { project: Project }) {
 
 export default function ProjectCard({ project }: { project: Project }) {
   const handleMove = (e: MouseEvent<HTMLAnchorElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - 0.5) * 7).toFixed(2)}deg)`;
+  };
+
+  const handleLeave = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.currentTarget.style.transform = "";
   };
 
   return (
     <Link
       href={`/projects/${project.slug}`}
       onMouseMove={handleMove}
-      className="card card-glow group block overflow-hidden"
+      onMouseLeave={handleLeave}
+      className="card card-glow group block overflow-hidden will-change-transform"
     >
       <div
         className="relative flex h-52 items-center justify-center sm:h-60"

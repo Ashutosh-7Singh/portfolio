@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import CountUp from "@/components/CountUp";
 import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
@@ -64,7 +65,19 @@ export default function Home() {
       </Section>
 
       <Section id="experience" n="04" kicker="Journey" title="Experience & education" className="border-t border-border">
-        <div className="card p-6 sm:p-8">
+        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+          {site.impact.map((s) => (
+            <div key={s.label} className="bg-background p-5 sm:p-7">
+              <dd className="font-display text-2xl font-semibold text-accent sm:text-3xl">
+                <CountUp value={s.value} />
+              </dd>
+              <dt className="mt-2 block font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
+                {s.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+        <div className="card mt-6 p-6 sm:p-8">
           {site.experience.map((e) => (
             <div key={e.role} className="grid gap-6 sm:grid-cols-[240px_1fr]">
               <div>
@@ -82,16 +95,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
-          {site.impact.map((s) => (
-            <div key={s.label} className="bg-background p-5 sm:p-7">
-              <dd className="font-display text-2xl font-semibold text-accent sm:text-3xl">{s.value}</dd>
-              <dt className="mt-2 block font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
-                {s.label}
-              </dt>
-            </div>
-          ))}
-        </dl>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="card p-6">
             <h3 className="font-display text-base font-semibold tracking-tight">Education</h3>

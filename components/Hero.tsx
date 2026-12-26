@@ -2,6 +2,8 @@ import { site } from "@/data/site";
 import Reveal from "./Reveal";
 import RoleRotator from "./RoleRotator";
 import HeroParallax from "./HeroParallax";
+import Magnetic from "./Magnetic";
+import CountUp from "./CountUp";
 
 const HEADLINE = [
   { t: "I", g: false },
@@ -50,18 +52,22 @@ export default function Hero() {
 
           <Reveal delay={120}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="#projects"
-                className="rounded-full bg-accent px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground transition-opacity hover:opacity-85"
-              >
-                View work
-              </a>
-              <a
-                href="#contact"
-                className="rounded-full border border-border px-7 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground"
-              >
-                Contact
-              </a>
+              <Magnetic>
+                <a
+                  href="#projects"
+                  className="inline-block rounded-full bg-accent px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground transition-opacity hover:opacity-85"
+                >
+                  View work
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="inline-block rounded-full border border-border px-7 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground"
+                >
+                  Contact
+                </a>
+              </Magnetic>
             </div>
           </Reveal>
 
@@ -69,7 +75,9 @@ export default function Hero() {
             <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
               {site.stats.map((s) => (
                 <div key={s.label} className="bg-background p-5 sm:p-7">
-                  <dd className="font-display text-2xl font-semibold text-accent sm:text-3xl">{s.value}</dd>
+                  <dd className="font-display text-2xl font-semibold text-accent sm:text-3xl">
+                    <CountUp value={s.value} />
+                  </dd>
                   <dt className="mt-2 block font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
                     {s.label}
                   </dt>
