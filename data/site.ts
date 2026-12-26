@@ -165,13 +165,19 @@ export const learning = {
     { value: "5+", label: "languages" },
     { value: "2+ yrs", label: "of consistent practice" },
   ] as Stat[],
-  now: ["MERN full-stack rebuilds", "Python", "Shell & Linux", "LLM agents · LangGraph"],
+  now: ["MERN full-stack rebuilds", "Python", "DevOps · Docker · CI/CD", "LLM agents · LangGraph"],
   tracks: [
     {
       period: "2026",
       title: "LLM agents & orchestration",
       note: "Production-style agents with LangChain and LangGraph in TypeScript — tools, state machines, human-in-the-loop.",
       status: "active",
+    },
+    {
+      period: "2026",
+      title: "DevOps & infrastructure",
+      note: "Just started — AWS (IAM, EC2), Docker containers, and CI/CD practice from the ground up.",
+      status: "new",
     },
     {
       period: "2026",
