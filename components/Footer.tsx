@@ -13,8 +13,11 @@ export default function Footer() {
           <a href={site.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
             GitHub
           </a>
-          <a href="#contact" className="transition-colors hover:text-foreground">
-            Contact
+          <a href={site.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
+            LinkedIn
+          </a>
+          <a href={`mailto:${site.email}`} className="transition-colors hover:text-foreground">
+            Email
           </a>
         </div>
       </div>

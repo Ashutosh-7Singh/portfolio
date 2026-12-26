@@ -83,6 +83,16 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+          {site.impact.map((s) => (
+            <div key={s.label} className="bg-background p-5 sm:p-7">
+              <dd className="font-display text-2xl font-semibold text-accent sm:text-3xl">{s.value}</dd>
+              <dt className="mt-2 block font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
+                {s.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="card p-6">
             <h3 className="font-display text-base font-semibold tracking-tight">Education</h3>
@@ -110,12 +120,29 @@ export default function Home() {
               Let&apos;s build something people rely on.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-muted-foreground">{site.availability}.</p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <p className="mt-6 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              {site.email} · {site.phone}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={`mailto:${site.email}`}
+                className="rounded-full bg-accent px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground transition-opacity hover:opacity-85"
+              >
+                Email
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-border px-7 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground"
+              >
+                LinkedIn
+              </a>
               <a
                 href={site.github}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-accent px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground transition-opacity hover:opacity-85"
+                className="rounded-full border border-border px-7 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground"
               >
                 GitHub ↗
               </a>

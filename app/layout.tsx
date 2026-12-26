@@ -13,18 +13,21 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ashutosh-singh.ver
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ashutosh Singh — Backend / Full-Stack Developer",
+    default: "Ashutosh Singh — IoT & Full-Stack Developer",
     template: "%s · Ashutosh Singh",
   },
   description:
-    "Backend / Full-Stack developer building production systems: hotel platforms, real-time vehicle telematics, and geospatial intelligence. Node.js, TypeScript, Next.js, WebSocket, PostgreSQL, Kafka.",
+    "IoT & Full-Stack developer building production systems: hotel platforms, real-time vehicle telematics (MQTT, Kafka), and geospatial intelligence. Node.js, TypeScript, Next.js, FastAPI, WebSocket.",
   keywords: [
     "Ashutosh Singh",
-    "backend developer",
+    "IoT developer",
     "full stack developer",
+    "backend developer",
     "Node.js",
     "TypeScript",
     "Next.js",
+    "MQTT",
+    "Apache Kafka",
     "geospatial",
     "telematics",
   ],
@@ -35,13 +38,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "Ashutosh Singh",
-    title: "Ashutosh Singh — Backend / Full-Stack Developer",
+    title: "Ashutosh Singh — IoT & Full-Stack Developer",
     description:
-      "Hotel platforms, real-time telematics, and geospatial intelligence — built with Node.js, TypeScript, and Next.js.",
+      "Hotel platforms, real-time telematics, and geospatial intelligence — built with Node.js, TypeScript, and FastAPI.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashutosh Singh — Backend / Full-Stack Developer",
+    title: "Ashutosh Singh — IoT & Full-Stack Developer",
     description: "Hotel platforms, real-time telematics, and geospatial intelligence.",
   },
   robots: { index: true, follow: true },
@@ -76,9 +79,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Ashutosh Singh",
-              jobTitle: "Backend / Full-Stack Developer",
+              jobTitle: "IoT & Full-Stack Developer",
+              email: "mailto:1709ashutosh@gmail.com",
+              telephone: "+91-8804375604",
               url: SITE_URL,
-              sameAs: ["https://github.com/Ashutosh-7Singh"],
+              sameAs: [
+                "https://github.com/Ashutosh-7Singh",
+                "https://www.linkedin.com/in/ashutosh-singh-0154ab243",
+              ],
             }),
           }}
         />
