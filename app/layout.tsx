@@ -1,0 +1,80 @@
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import "./globals.css";
+
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ashutosh-singh.vercel.app";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Ashutosh Singh — Backend / Full-Stack Developer",
+    template: "%s · Ashutosh Singh",
+  },
+  description:
+    "Backend / Full-Stack developer building production systems: hotel platforms, real-time vehicle telematics, and geospatial intelligence. Node.js, TypeScript, Next.js, WebSocket, PostgreSQL, Kafka.",
+  keywords: [
+    "Ashutosh Singh",
+    "backend developer",
+    "full stack developer",
+    "Node.js",
+    "TypeScript",
+    "Next.js",
+    "geospatial",
+    "telematics",
+  ],
+  authors: [{ name: "Ashutosh Singh" }],
+  creator: "Ashutosh Singh",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: "Ashutosh Singh",
+    title: "Ashutosh Singh — Backend / Full-Stack Developer",
+    description:
+      "Hotel platforms, real-time telematics, and geospatial intelligence — built with Node.js, TypeScript, and Next.js.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ashutosh Singh — Backend / Full-Stack Developer",
+    description: "Hotel platforms, real-time telematics, and geospatial intelligence.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+  ],
+};
+
+const themeScript = `
+try {
+  var t = localStorage.getItem("theme");
+  if (t !== "light") t = "dark";
+  document.documentElement.dataset.theme = t;
+} catch (e) {
+  document.documentElement.dataset.theme = "dark";
+}
+`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${inter.variable} ${jetbrains.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
+        <Nav />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
