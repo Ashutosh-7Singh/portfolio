@@ -6,7 +6,7 @@ Professional portfolio: Next.js 16 + TypeScript + Tailwind CSS v4. Dark-first pr
 
 All site content lives in `data/` — no CMS needed:
 
-- `data/site.ts` — profile, stats, skills, experience, certifications
+- `data/site.ts` — profile, stats, skills, experience, certifications, learning section
 - `data/projects.ts` — the three product case studies (Pai Hotels, Supra Teletrack, TerraGrid)
 
 Edit those two files to change the whole website. Case study pages are statically generated

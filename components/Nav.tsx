@@ -20,6 +20,9 @@ export default function Nav() {
           <Link href="/#skills" className="hidden px-2 transition-colors hover:text-foreground sm:inline">
             Skills
           </Link>
+          <Link href="/#learning" className="hidden px-2 transition-colors hover:text-foreground sm:inline">
+            Learning
+          </Link>
           <Link href="/#experience" className="hidden px-2 transition-colors hover:text-foreground sm:inline">
             Journey
           </Link>

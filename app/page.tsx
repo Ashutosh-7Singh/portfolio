@@ -3,6 +3,7 @@ import Marquee from "@/components/Marquee";
 import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
+import LearningSection from "@/components/LearningSection";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -22,6 +23,7 @@ export default function Home() {
         </div>
       </Section>
 
+      <LearningSection />
       <Section id="skills" kicker="Toolkit" title="Skills & technologies" className="border-t border-border">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {site.skills.map((g) => (

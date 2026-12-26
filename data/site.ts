@@ -1,6 +1,8 @@
 export type Stat = { value: string; label: string };
 export type SkillGroup = { group: string; items: string[] };
 export type Experience = { role: string; period: string; points: string[] };
+export type LearningTrack = { period: string; title: string; note: string; status?: string };
+export type FeaturedBuild = { name: string; desc: string; href: string; year: string };
 
 export const site = {
   name: "Ashutosh Singh",
@@ -122,4 +124,79 @@ export const site = {
     { name: "Oracle Cloud Infrastructure 2025 AI Foundations Associate", href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=34B5601BA063D644F8FFE981456EACA756FEAFB62BDD90A17E318A7A1C8C7632" },
     { name: "Hackathon Winner — Full Stack" },
   ],
+};
+
+export const learning = {
+  summary:
+    "Since 2024 I've kept a public learning streak — 47 practice repositories spanning frontend, backend, systems, and now LLM agents. Courses get consumed, then rebuilt from scratch; every repo is a lesson published instead of a bookmark saved.",
+  stats: [
+    { value: "47+", label: "practice repositories" },
+    { value: "10+", label: "tracks explored" },
+    { value: "5+", label: "languages" },
+    { value: "2+ yrs", label: "of consistent practice" },
+  ] as Stat[],
+  now: ["MERN full-stack rebuilds", "Python", "Shell & Linux", "LLM agents · LangGraph"],
+  tracks: [
+    {
+      period: "2026",
+      title: "LLM agents & orchestration",
+      note: "Production-style agents with LangChain and LangGraph in TypeScript — tools, state machines, human-in-the-loop.",
+      status: "active",
+    },
+    {
+      period: "2026",
+      title: "Python & systems",
+      note: "Python crash course, Linux from scratch guide, and shell scripting — going below the app layer.",
+    },
+    {
+      period: "2025",
+      title: "C# & Java",
+      note: "Enterprise-language deep dives with practice code and experiments, alongside TypeScript.",
+    },
+    {
+      period: "2025",
+      title: "Full-stack from scratch",
+      note: "devTinder — a long-running practice product (auth, feeds, chat) rebuilt across iterations; leave-management system with approval workflows.",
+    },
+    {
+      period: "2025",
+      title: "JavaScript mastery",
+      note: "40-day JavaScript challenge, DSA in JS, and logic-building problem sets.",
+    },
+    {
+      period: "2024",
+      title: "React & Next.js",
+      note: "Namaste React deep-dive, Next.js course builds, and a music app end-to-end.",
+    },
+    {
+      period: "2024",
+      title: "Backend systems",
+      note: "Node.js + Express + MongoDB from the ground up — complete auth systems, CRUD apps, background jobs.",
+    },
+    {
+      period: "2024",
+      title: "Foundations",
+      note: "JavaScript series, GSAP animations, and frontend fundamentals before frameworks clicked.",
+    },
+  ] as LearningTrack[],
+  featured: [
+    {
+      name: "SummarizeTube",
+      desc: "AI YouTube summarizer — Next.js 14, Strapi, Shadcn UI, with OpenAI + LangChain pipelines.",
+      href: "https://github.com/Ashutosh-7Singh/SummarizeTube",
+      year: "2024",
+    },
+    {
+      name: "Production AI Agents",
+      desc: "LangChain + LangGraph agents written in TypeScript — tool use and orchestration patterns.",
+      href: "https://github.com/Ashutosh-7Singh/Production-AI-Agents-with-JavaScript-LangChain-LangGraph",
+      year: "2026",
+    },
+    {
+      name: "MERN CRUD rebuild",
+      desc: "Fresh full-stack CRUD practice on the MERN stack — MongoDB, Express, React, Node.",
+      href: "https://github.com/Ashutosh-7Singh/MERN-Stack-CRUD-Application--01",
+      year: "2026",
+    },
+  ] as FeaturedBuild[],
 };

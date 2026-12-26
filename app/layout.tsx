@@ -69,6 +69,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${inter.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Ashutosh Singh",
+              jobTitle: "Backend / Full-Stack Developer",
+              url: SITE_URL,
+              sameAs: ["https://github.com/Ashutosh-7Singh"],
+            }),
+          }}
+        />
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         <Nav />
