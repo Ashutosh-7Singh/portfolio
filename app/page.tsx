@@ -11,9 +11,8 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Marquee />
-
-      <Section id="projects" kicker="Portfolio" title="Products I built">
+      <Marquee items={site.marquee} />
+      <Section id="projects" n="01" kicker="Portfolio" title="Products I built">
         <div className="grid gap-10">
           {projects.map((p, i) => (
             <Reveal key={p.slug} delay={i * 80}>
@@ -24,7 +23,7 @@ export default function Home() {
       </Section>
 
       <LearningSection />
-      <Section id="skills" kicker="Toolkit" title="Skills & technologies" className="border-t border-border">
+      <Section id="skills" n="03" kicker="Toolkit" title="Skills & technologies" className="border-t border-border">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {site.skills.map((g) => (
             <div key={g.group} className="card p-6">
@@ -64,7 +63,7 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      <Section id="experience" kicker="Journey" title="Experience & education" className="border-t border-border">
+      <Section id="experience" n="04" kicker="Journey" title="Experience & education" className="border-t border-border">
         <div className="card p-6 sm:p-8">
           {site.experience.map((e) => (
             <div key={e.role} className="grid gap-6 sm:grid-cols-[240px_1fr]">

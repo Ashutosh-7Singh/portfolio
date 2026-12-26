@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, nextProject, projects } from "@/data/projects";
 import Reveal from "@/components/Reveal";
+import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -55,6 +56,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {project.monogram}
         </span>
       </div>
+
+      {project.architecture && (
+        <div className="mt-14">
+          <p className="mono-kicker">How it works</p>
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">System architecture</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+            The device-to-app telemetry pipeline and analytics stores — as designed and shipped.
+          </p>
+          <div className="mt-6">
+            <ArchitectureDiagram />
+          </div>
+        </div>
+      )}
 
       <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_320px]">
         <div className="space-y-10">

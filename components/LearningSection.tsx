@@ -6,7 +6,7 @@ export default function LearningSection() {
     <section id="learning" className="scroll-mt-20 border-t border-border py-20 sm:py-28">
       <div className="container-x">
         <Reveal>
-          <p className="mono-kicker">Always learning</p>
+          <p className="mono-kicker">02 / Always learning</p>
           <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             Every repo is a lesson — <span className="text-gradient">I publish the receipts.</span>
           </h2>

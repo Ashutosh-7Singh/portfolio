@@ -14,6 +14,7 @@ export type Project = {
   built: string[];
   impact: string[];
   features: { title: string; desc: string }[];
+  architecture?: boolean;
 };
 
 export const projects: Project[] = [
@@ -74,33 +75,40 @@ export const projects: Project[] = [
     tagline: "SaaS connected-vehicle telematics & fleet platform — MQTT → Kafka ingestion for 1,000+ vehicles, geofencing, FOTA, and live 60fps dashboards.",
     summary:
       "An end-to-end fleet operations platform tracking 1,000+ connected vehicles: MQTT ingestion on AWS IoT Core decoupled through Apache Kafka, live geospatial dashboards over WebSockets, FOTA firmware rollouts, and a React Native companion app.",
-    role: "Full-stack · IoT & real-time systems",
+    role: "Backend-led · IoT architecture & real-time systems",
     timeline: "Product",
     stack: [
       "Node.js",
       "TypeScript",
-      "Next.js",
       "MQTT · AWS IoT Core",
       "Apache Kafka",
-      "mTLS",
+      "Redis Pub/Sub",
       "VictoriaMetrics TSDB",
       "WebSocket",
-      "Leaflet",
-      "Turf.js",
+      "Next.js",
+      "Mantine UI",
+      "Redux Toolkit",
+      "Kubernetes",
+      "JITP Provisioning",
+      "Leaflet · Turf.js",
       "ECharts",
       "React Native",
       "MongoDB",
-      "Redis",
       "Firebase FCM",
       "Docker",
     ],
     cover: ["#b45309", "#451a03"],
     monogram: "ST",
+    architecture: true,
     problem:
       "Operations teams needed a single, real-time view of 1,000+ vehicles — live location, geofences, diagnostics, and firmware state — with per-role access, low latency, and no polled updates.",
     solution:
       "A distributed pipeline: vehicles stream CAN telemetry over MQTT into AWS IoT Core, decoupled through Apache Kafka, with an mTLS bridge to OEM partner brokers. Dashboards consume WebSocket streams with write-throttled MongoDB persistence and Redis caching, backed by ECharts visualizers and a React Native companion app.",
     built: [
+      "16-microservice Node.js backend (Turborepo workspace): live-data, data-processing, storage, auth, user, device, provisioning, email, cloud-messaging, image-upload, mobile, dashboard-analytics, gcp-storage, api-gateway, ict-fota, ict-dashboard — per the Claysol discovery architecture",
+      "JITP provisioning on AWS IoT Core — CA-signed X.509 certificates, CRM device validation, certificate revocation + forced disconnect on deny",
+      "Real-time path as designed: MQTT wildcard topics (devices/+/telemetry) → Live Data Service → Kafka → Mobile App Service → Redis Pub/Sub → horizontally-scaled WebSocket servers → app",
+      "ETL (Approach 2): scheduled jobs analyze VictoriaMetrics into Redis for dashboards; raw data archived to S3 as Parquet daily",
       "IoT ingestion microservices in Node.js / TypeScript over MQTT (AWS IoT Core), decoupled via Apache Kafka streaming for 1,000+ connected vehicles",
       "mTLS Kafka bridge streaming live CAN telemetry to external OEM partner brokers and an internal VictoriaMetrics TSDB",
       "FOTA dual-firmware canary rollouts — SHA-256 / MD5 verification, deviceId hashing, graduated 5% → 100% percentile deployment",
@@ -115,12 +123,14 @@ export const projects: Project[] = [
       "Sub-200ms telemetry round-trip latency via write-throttled MongoDB persistence and Redis caching",
       "Geofence alert storms eliminated with Redis 30-minute deduplication before FCM dispatch",
       "Canary FOTA rollouts shipped safely from 5% to 100% of the fleet",
+      "PaaS per-customer platform decision — dedicated infrastructure per tenant, custom subscriptions and billing",
     ],
     features: [
       { title: "MQTT → Kafka ingestion", desc: "AWS IoT Core ingestion decoupled through Kafka for 1,000+ connected vehicles." },
       { title: "Geofencing & time-fences", desc: "Turf.js spatial evaluation with off-hours rules and Redis-powered alert dedup." },
       { title: "FOTA canary rollouts", desc: "Dual-firmware deployment with checksums and graduated percentile rollouts." },
       { title: "Live fleet dashboards", desc: "ECharts telemetry visualizers with curated 60fps rendering and bulk onboarding." },
+      { title: "16-service architecture", desc: "Microservices + JITP provisioning, ETL to Redis and Parquet, K8s manifests." },
     ],
   },
   {

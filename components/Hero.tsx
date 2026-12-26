@@ -3,6 +3,16 @@ import Reveal from "./Reveal";
 import RoleRotator from "./RoleRotator";
 import HeroParallax from "./HeroParallax";
 
+const HEADLINE = [
+  { t: "I", g: false },
+  { t: "build", g: false },
+  { t: "production", g: true },
+  { t: "systems", g: true },
+  { t: "people", g: false },
+  { t: "rely", g: false },
+  { t: "on.", g: false },
+];
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
@@ -12,10 +22,19 @@ export default function Hero() {
         <div className="container-x relative pb-16 pt-24 sm:pt-32">
           <Reveal>
             <p className="mono-kicker mb-6">
-              {site.role} · {site.location}
+              {site.role} · {site.location} ·{" "}
+              <span className="text-accent">{site.availability.replace("Open to ", "")}</span>
             </p>
-            <h1 className="max-w-4xl font-display text-[clamp(2.4rem,7vw,4.6rem)] font-semibold leading-[1.04] tracking-tight">
-              I build <span className="text-gradient">production systems</span> people rely on.
+            <h1 className="flex max-w-4xl flex-wrap gap-x-[0.28em] gap-y-1.5 font-display text-[clamp(2.4rem,7vw,4.6rem)] font-semibold leading-[1.04] tracking-tight">
+              {HEADLINE.map((w, i) => (
+                <span
+                  key={w.t}
+                  className={`hero-word ${w.g ? "text-gradient" : ""}`}
+                  style={{ animationDelay: `${180 + i * 60}ms` }}
+                >
+                  {w.t}
+                </span>
+              ))}
             </h1>
             <p className="mt-5 flex items-center gap-2.5 font-display text-xl font-medium text-muted-foreground sm:text-2xl">
               <span aria-hidden className="relative flex size-2.5 shrink-0">
