@@ -91,7 +91,7 @@ function Arrow({
 
 function TelemetryDiagram() {
   return (
-    <svg viewBox="0 0 990 470" role="img" aria-label="Supra Teletrack telemetry architecture" className="w-full">
+    <svg viewBox="0 0 990 470" role="img" aria-label="FleetPulse telemetry architecture" className="w-full">
       <text x={8} y={28} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>INGESTION</text>
       <text x={8} y={180} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>STORAGE &amp; ANALYTICS</text>
       <text x={8} y={328} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>REAL-TIME DELIVERY</text>
@@ -137,7 +137,7 @@ function TelemetryDiagram() {
 
 function PaiDiagram() {
   return (
-    <svg viewBox="0 0 960 470" role="img" aria-label="Pai Hotels platform architecture" className="w-full">
+    <svg viewBox="0 0 960 470" role="img" aria-label="Palmora Hotels platform architecture" className="w-full">
       <text x={8} y={28} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>CLIENTS</text>
       <text x={8} y={120} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>EDGE</text>
       <text x={430} y={28} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>SERVICES</text>
@@ -153,7 +153,7 @@ function PaiDiagram() {
       <Node x={720} y={146} w={180} h={56} title="06 · Kafka" sub="event contract · outbox" accent />
       <Node x={720} y={236} w={180} h={56} title="07 · Razorpay" sub="payments" />
       <Node x={270} y={356} w={286} h={52} title="08 · WhatsApp OTP · Firebase Auth" sub="email fallback · Google" />
-      <Node x={620} y={356} w={280} h={52} title="09 · Pai Mitra · chat / voice assistant" />
+      <Node x={620} y={356} w={280} h={52} title="09 · AI Assistant · chat / voice" />
 
       <Arrow x1={196} y1={62} x2={270} y2={122} />
       <Arrow x1={196} y1={138} x2={270} y2={150} />
@@ -175,7 +175,7 @@ function PaiDiagram() {
 
 function TerraDiagram() {
   return (
-    <svg viewBox="0 0 960 470" role="img" aria-label="TigerMaps geospatial platform architecture" className="w-full">
+    <svg viewBox="0 0 960 470" role="img" aria-label="TerraGrid geospatial platform architecture" className="w-full">
       <text x={8} y={28} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>SPAs</text>
       <text x={8} y={300} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>PROCESSING</text>
 
@@ -206,7 +206,7 @@ function TerraDiagram() {
 
 function SkillvizDiagram() {
   return (
-    <svg viewBox="0 0 960 470" role="img" aria-label="SkillViz platform architecture" className="w-full">
+    <svg viewBox="0 0 960 470" role="img" aria-label="SkillFolio platform architecture" className="w-full">
       <text x={8} y={28} style={{ fill: "var(--muted)", fontSize: 9, letterSpacing: "0.24em", fontFamily: "var(--font-mono), monospace" }}>CLIENTS</text>
 
       <Node x={36} y={56} w={180} h={66} title="01 · User Portal" sub="profile · CV → PDF (jsPDF)" />

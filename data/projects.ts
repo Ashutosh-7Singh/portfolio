@@ -20,13 +20,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "pai-hotels",
-    name: "Pai Hotels",
+    name: "Palmora Hotels",
     domain: "Hotel Industry",
-    tagline: "Complete hotel commerce platform for Pai Group of Hotels — 11 FastAPI microservices, Razorpay payments, WhatsApp OTP, and Kafka event-driven checkout.",
+    tagline: "Complete hotel commerce platform for a multi-city hotel group — 11 FastAPI microservices, Razorpay payments, WhatsApp OTP, and Kafka event-driven checkout.",
     summary:
-      "A complete hotel booking and operations platform for Pai Group of Hotels (Bangalore, Mysore, Hubli, Tirupati): guests book stays, dine, reserve banquet halls, and send e-invitations while operators run properties from a dashboard. Built backend-led — eleven FastAPI microservices, an event-driven core on Apache Kafka with a transactional outbox, Razorpay payment capture, and WhatsApp-OTP-first auth — fronted by a gateway + BFF edge tier and integrated with the paihotels.com domains.",
+      "A complete hotel booking and operations platform for a 50-year hotel group (Bangalore, Mysore, Hubli, Tirupati): guests book stays, dine, reserve banquet halls, and send e-invitations while operators run properties from a dashboard. Built backend-led — eleven FastAPI microservices, an event-driven core on Apache Kafka with a transactional outbox, Razorpay payment capture, and WhatsApp-OTP-first auth — fronted by a gateway + BFF edge tier and integrated with the brand's live domains.",
     role: "Backend-led · full platform engineering",
-    timeline: "Product · paihotels.com",
+    timeline: "Product",
     stack: [
       "FastAPI",
       "Apache Kafka",
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     solution:
       "A greenfield event-driven platform: eleven domain services own their data, Kafka carries a normative event contract with a transactional outbox, a gateway + BFF shields services from clients, and Razorpay + WhatsApp OTP handle the money and the login.",
     built: [
-      "11 FastAPI domain services, each with its own database: identity & tenancy, catalog & search, inventory & pricing, commerce, billing & loyalty, engagement, dashboard, party-booking engine, invite designer — plus Pai Mitra, a chat / voice AI assistant service",
+      "11 FastAPI domain services, each with its own database: identity & tenancy, catalog & search, inventory & pricing, commerce, billing & loyalty, engagement, dashboard, party-booking engine, invite designer — plus an AI chat / voice assistant service",
       "Event-driven backbone on Apache Kafka — a normative event contract (payment, reservation, billing events) with a transactional outbox and correlation / causation / trace IDs",
       "Edge tier: reverse-proxy gateway plus a BFF aggregation API — the browser never talks to service ports",
       "Razorpay payments end-to-end — per-hotel OAuth tokens, backend gateway order IDs, signature-verified capture",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
   },
   {
     slug: "supra-teletrack",
-    name: "Supra Teletrack",
+    name: "FleetPulse",
     domain: "IoT / Telematics",
     tagline: "SaaS connected-vehicle telematics & fleet platform — MQTT → Kafka ingestion for 1,000+ vehicles, geofencing, FOTA, and live 60fps dashboards.",
     summary:
@@ -99,7 +99,7 @@ export const projects: Project[] = [
       "Docker",
     ],
     cover: ["#b45309", "#451a03"],
-    monogram: "ST",
+    monogram: "FP",
     architecture: true,
     problem:
       "Operations teams needed a single, real-time view of 1,000+ vehicles — live location, geofences, diagnostics, and firmware state — with per-role access, low latency, and no polled updates.",
@@ -136,11 +136,11 @@ export const projects: Project[] = [
   },
   {
     slug: "terra-grid",
-    name: "TigerMaps (TerraGrid)",
+    name: "TerraGrid",
     domain: "Geospatial",
     tagline: "Multi-tenant geospatial intelligence platform — FastAPI microservices, Celery pipelines, and 2D/3D visualisation across three production SPAs.",
     summary:
-      "A multi-tenant SaaS geospatial platform behind tigermaps.in: three decoupled FastAPI microservices, Celery-powered processing pipelines for point cloud, raster, vector, and 3D mesh data, and three production React SPAs for spatial analysis, platform management, and administration.",
+      "A multi-tenant SaaS geospatial platform: three decoupled FastAPI microservices, Celery-powered processing pipelines for point cloud, raster, vector, and 3D mesh data, and three production React SPAs for spatial analysis, platform management, and administration.",
     role: "Platform engineering · geospatial & distributed systems",
     timeline: "Product · ongoing",
     stack: [
@@ -180,7 +180,6 @@ export const projects: Project[] = [
       "60% faster pipeline turnaround via distributed Celery queues and chunked ingestion",
       "Stable ingestion of 2GB+ point-cloud datasets on memory-capped processing",
       "Zero cross-tenant data leakage across multiple organisations",
-      "Serves the live tigermaps.in platform with per-organisation isolation",
     ],
     features: [
       { title: "Multi-tenant SaaS", desc: "Isolated MongoDB namespaces, S3 scopes, and IAM roles per organisation." },
@@ -191,7 +190,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skillviz",
-    name: "SkillViz",
+    name: "SkillFolio",
     domain: "Skills & Talent Platform",
     tagline: "Skills & competency management with one-click PDF resumes — user and admin dashboards, skills analytics, and org hierarchy.",
     summary:
@@ -210,7 +209,7 @@ export const projects: Project[] = [
       "MongoDB",
     ],
     cover: ["#6d28d9", "#2e1065"],
-    monogram: "SV",
+    monogram: "SF",
     architecture: true,
     problem:
       "Employee skills, certifications, and experience were scattered across forms and files, resumes were hand-built per application, and admins had no fast way to search the workforce by skill.",
