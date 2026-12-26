@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             The device-to-app telemetry pipeline and analytics stores — as designed and shipped.
           </p>
           <div className="mt-6">
-            <ArchitectureDiagram />
+            <ArchitectureDiagram variant={project.slug} />
           </div>
         </div>
       )}

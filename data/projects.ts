@@ -43,13 +43,14 @@ export const projects: Project[] = [
     ],
     cover: ["#065f46", "#022c22"],
     monogram: "PH",
+    architecture: true,
     problem:
       "A 50-year hotel group spanning four cities still operated on separate booking engines and paper-driven operations. Guests needed one flow — search, book, pay, dine, celebrate — and operators needed a single system of record across every property.",
     solution:
       "A greenfield event-driven platform: eleven domain services own their data, Kafka carries a normative event contract with a transactional outbox, a gateway + BFF shields services from clients, and Razorpay + WhatsApp OTP handle the money and the login.",
     built: [
       "11 FastAPI domain services, each with its own database: identity & tenancy, catalog & search, inventory & pricing, commerce, billing & loyalty, engagement, dashboard, party-booking engine, invite designer — plus Pai Mitra, a chat / voice AI assistant service",
-      "Event-driven backbone on Apache Kafka — normative event contract (payment.captured.v1, reservation.confirmed.v1) with a transactional outbox and correlation / causation / trace IDs",
+      "Event-driven backbone on Apache Kafka — a normative event contract (payment, reservation, billing events) with a transactional outbox and correlation / causation / trace IDs",
       "Edge tier: reverse-proxy gateway plus a BFF aggregation API — the browser never talks to service ports",
       "Razorpay payments end-to-end — per-hotel OAuth tokens, backend gateway order IDs, signature-verified capture",
       "WhatsApp-OTP-first login with email-OTP fallback and Google OAuth (Firebase)",
@@ -105,9 +106,9 @@ export const projects: Project[] = [
     solution:
       "A distributed pipeline: vehicles stream CAN telemetry over MQTT into AWS IoT Core, decoupled through Apache Kafka, with an mTLS bridge to OEM partner brokers. Dashboards consume WebSocket streams with write-throttled MongoDB persistence and Redis caching, backed by ECharts visualizers and a React Native companion app.",
     built: [
-      "16-microservice Node.js backend (Turborepo workspace): live-data, data-processing, storage, auth, user, device, provisioning, email, cloud-messaging, image-upload, mobile, dashboard-analytics, gcp-storage, api-gateway, ict-fota, ict-dashboard — per the Claysol discovery architecture",
+      "16-microservice Node.js backend (Turborepo workspace): live-data, data-processing, storage, auth, user, device, provisioning, email, cloud-messaging, image-upload, mobile, dashboard-analytics, gcp-storage, api-gateway, fota, dashboard",
       "JITP provisioning on AWS IoT Core — CA-signed X.509 certificates, CRM device validation, certificate revocation + forced disconnect on deny",
-      "Real-time path as designed: MQTT wildcard topics (devices/+/telemetry) → Live Data Service → Kafka → Mobile App Service → Redis Pub/Sub → horizontally-scaled WebSocket servers → app",
+      "Real-time path as designed: MQTT wildcard topics → Live Data Service → Kafka → Mobile Service → Redis Pub/Sub → horizontally-scaled WebSocket servers → app",
       "ETL (Approach 2): scheduled jobs analyze VictoriaMetrics into Redis for dashboards; raw data archived to S3 as Parquet daily",
       "IoT ingestion microservices in Node.js / TypeScript over MQTT (AWS IoT Core), decoupled via Apache Kafka streaming for 1,000+ connected vehicles",
       "mTLS Kafka bridge streaming live CAN telemetry to external OEM partner brokers and an internal VictoriaMetrics TSDB",
@@ -161,6 +162,7 @@ export const projects: Project[] = [
     ],
     cover: ["#1e40af", "#172554"],
     monogram: "TG",
+    architecture: true,
     problem:
       "Survey and spatial data followed a slow, fragmented path: uploads, heavy processing, opaque progress, and no shared multi-tenant way to view 2D / 3D results across teams and organisations.",
     solution:
@@ -209,6 +211,7 @@ export const projects: Project[] = [
     ],
     cover: ["#6d28d9", "#2e1065"],
     monogram: "SV",
+    architecture: true,
     problem:
       "Employee skills, certifications, and experience were scattered across forms and files, resumes were hand-built per application, and admins had no fast way to search the workforce by skill.",
     solution:
