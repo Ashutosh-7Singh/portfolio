@@ -21,7 +21,7 @@ export const site = {
   stats: [
     { value: "3.5+", label: "years building production systems" },
     { value: "1,000+", label: "connected vehicles tracked in real time" },
-    { value: "3", label: "production product platforms" },
+    { value: "4", label: "production product platforms" },
     { value: "80%+", label: "test coverage enforced via CI" },
   ] as Stat[],
   impact: [

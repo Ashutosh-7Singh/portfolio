@@ -160,6 +160,53 @@ export const projects: Project[] = [
       { title: "2D / 3D visualisation", desc: "Leaflet + TiTiler map viewer beside an embedded Potree 3D renderer." },
     ],
   },
+  {
+    slug: "skillviz",
+    name: "SkillViz",
+    domain: "Skills & Talent Platform",
+    tagline: "Skills & competency management with one-click PDF resumes — user and admin dashboards, skills analytics, and org hierarchy.",
+    summary:
+      "A skills and talent platform where employees maintain a living profile — skills, certifications, education, experience — and generate structured PDF resumes instantly. Admins manage users and access, search the workforce, and review skills distribution across the organisation.",
+    role: "Full-stack · dashboard & document engineering",
+    timeline: "Product",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "TailwindCSS",
+      "Radar & Pie Charts",
+      "PDF Generation (jsPDF)",
+      "Node.js Microservices",
+      "JWT Auth",
+      "MongoDB",
+    ],
+    cover: ["#6d28d9", "#2e1065"],
+    monogram: "SV",
+    problem:
+      "Employee skills, certifications, and experience were scattered across forms and files, resumes were hand-built per application, and admins had no fast way to search the workforce by skill.",
+    solution:
+      "One self-service profile per employee with structured CV generation — plus an admin console with user/access management, global search, and skills-distribution analytics, served by a small microservice backend.",
+    built: [
+      "User portal: skills, certifications, education, and experience CRUD with update flows and validation",
+      "One-click CV builder — structured resume pages with client-side PDF export (jsPDF, html2pdf, auto-tables)",
+      "Admin console: user management, access control, global search with detail modal, resume browsing",
+      "Skills analytics: distribution dashboards with radar and pie visualizations, per user and organisation-wide",
+      "Org hierarchy component for reporting lines",
+      "Microservices backend: auth, user, and admin services over a shared MongoDB data layer",
+      "Role-gated routing with login, reset-password, and per-role dashboards",
+    ],
+    impact: [
+      "Employees maintain one living profile and generate resumes in one click",
+      "Admins search and review candidate skills and resumes without file hunting",
+      "Skills distribution visible per user and across the organisation",
+    ],
+    features: [
+      { title: "Self-service profile", desc: "Skills, certifications, education, and experience in one place." },
+      { title: "One-click PDF resume", desc: "Structured CV pages exported to PDF right in the browser." },
+      { title: "Admin search & access", desc: "User management, access control, and workforce search." },
+      { title: "Skills analytics", desc: "Radar and pie distribution charts per user and org-wide." },
+    ],
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
